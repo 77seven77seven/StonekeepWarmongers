@@ -215,8 +215,10 @@
 
 /obj/item/grabbing/proc/twistitemlimb(mob/living/user) //implies limb_grabbed and sublimb are things
 	var/mob/living/M = grabbed
-	var/damage = rand(5,10)
 	var/obj/item/I = sublimb_grabbed
+	if(!limb_grabbed || !istype(I) || !limb_grabbed.is_object_embedded(I))
+		return FALSE
+	var/damage = rand(5,10)
 	playsound(M.loc, "genblunt", 100, FALSE, -1)
 	M.apply_damage(damage, BRUTE, limb_grabbed)
 	M.visible_message("<span class='danger'>[user] twists [I] in [M]'s wound!</span>", \

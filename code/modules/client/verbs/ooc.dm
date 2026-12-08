@@ -656,11 +656,14 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 
 	var/datum/game_mode/warmongers/W = SSticker.mode
 	if(istype(W))
+		if(!SSwarmongers.warfare_ready_to_die)
+			to_chat(src, "<span class='warning'>The battle has not started yet.</span>")
+			return
 		if(W.stalematecooldown >= world.time)
 			to_chat(src, "\n<font color='red'>It is too early for that, try again later.</font>")
 		else
-			W.stalematecooldown = world.time + 10 MINUTES
-			SSvote.initiate_vote("stalemate", "The God of War")
+			if(SSvote.initiate_vote("stalemate", "The God of War"))
+				W.stalematecooldown = world.time + 10 MINUTES
 
 /client/verb/forcestartvote()
 	set name = "Propose FORCE START"
@@ -677,11 +680,14 @@ GLOBAL_VAR_INIT(normal_ooc_colour, "#002eb8")
 
 	var/datum/game_mode/warmongers/W = SSticker.mode
 	if(istype(W))
+		if(SSwarmongers.warfare_ready_to_die)
+			to_chat(src, "<B>FOOL</B>")
+			return
 		if(W.forcestartcooldown >= world.time)
 			to_chat(src, "\n<font color='red'>It is too early for that, try again later.</font>")
 		else
-			W.forcestartcooldown = world.time + 10 MINUTES
-			SSvote.initiate_vote("forcestart", "The God of War")
+			if(SSvote.initiate_vote("forcestart", "The God of War"))
+				W.forcestartcooldown = world.time + 10 MINUTES
 
 /client/verb/forcemapvote()
 	set name = "Propose MAP CHANGE"

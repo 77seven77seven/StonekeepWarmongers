@@ -193,6 +193,7 @@
 		else
 			new /obj/effect/temp_visual/dir_setting/bloodsplatter(target_loca, splatter_dir)
 		L.add_splatter_floor(target_loca)
+		L.add_splatter_spread(target_loca, rand(3, 5))
 
 		var/list/walls = get_adjacent_closed_turfs_diag(L)
 		for(var/turf/closed/T in walls)

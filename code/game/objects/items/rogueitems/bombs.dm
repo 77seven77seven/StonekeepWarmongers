@@ -6,7 +6,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	//dropshrink = 0
 	throwforce = 0
-	slot_flags = ITEM_SLOT_HIP
+	slot_flags = ITEM_SLOT_HIP | ITEM_SLOT_BELT | ITEM_SLOT_MOUTH
 	throw_speed = 0.95
 
 	var/impact = FALSE // is impact bomb, explodes on impact

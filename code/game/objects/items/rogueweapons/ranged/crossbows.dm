@@ -31,6 +31,7 @@
 
 /datum/intent/shoot/crossbow
 	chargedrain = 0 //no drain to aim a crossbow
+	no_early_release = TRUE
 
 /datum/intent/shoot/crossbow/get_chargetime()
 	if(mastermob && chargetime)
@@ -50,6 +51,7 @@
 /datum/intent/arc/crossbow
 	chargetime = 1
 	chargedrain = 0 //no drain to aim a crossbow
+	no_early_release = TRUE
 
 /datum/intent/arc/crossbow/get_chargetime()
 	if(mastermob && chargetime)
@@ -99,6 +101,9 @@
 			spread = 0
 		else
 			spread = 150 - (150 * (user.client.chargedprog / 100))
+			spread = max(0, spread - (user.mind.get_skill_level(/datum/skill/combat/crossbows) * 15))
+			if(user.STAPER > 8)
+				spread = max(0, spread - ((user.STAPER - 8) * 5))
 	else
 		spread = 0
 	for(var/obj/item/ammo_casing/CB in get_ammo_list(FALSE, TRUE))

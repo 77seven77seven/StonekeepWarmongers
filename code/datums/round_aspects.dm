@@ -78,13 +78,18 @@
 
 /datum/round_aspect/supplypoints
 	name = "Favors in the Right Places"
-	description = "Because the commanders both have favors to the qartermaster guilds, they both get five supply points on the start of the battle."
+	description = "Because the commanders both have favors to the qartermaster guilds, they both get extra supply points on the start of the battle."
 	weight = 7
 
 /datum/round_aspect/supplypoints/apply()
 	var/datum/game_mode/warmongers/W = SSticker.mode
 	W.blu_bonus = 24
 	W.red_bonus = 24
+
+/datum/round_aspect/stronglords
+	name = "Strong Commanders"
+	description = "Everyone knows the commander should be the strongest man in the platoon."
+	weight = 5
 
 /datum/round_aspect/superiorbreeds
 	name = "The Superior Breed"

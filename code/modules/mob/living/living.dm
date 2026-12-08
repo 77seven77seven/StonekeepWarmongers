@@ -433,11 +433,15 @@
 			C.grabbedby += O
 			O.grabbed = C
 			O.grabbee = src
-			O.limb_grabbed = BP
 			if(item_override)
 				O.sublimb_grabbed = item_override
+				if(istype(item_override.loc, /obj/item/bodypart))
+					var/obj/item/bodypart/embedded_limb = item_override.loc
+					if(embedded_limb.owner == C)
+						BP = embedded_limb
 			else
 				O.sublimb_grabbed = used_limb
+			O.limb_grabbed = BP
 			O.icon_state = zone_selected
 			put_in_hands(O)
 			O.update_hands(src)

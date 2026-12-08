@@ -2253,12 +2253,12 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 				else if(I.wlength > WLENGTH_SHORT && (affecting.body_zone != BODY_ZONE_CHEST))
 					can_impale = FALSE
 				if(can_impale && user.Adjacent(H))
-					affecting.add_embedded_object(I, silent = FALSE, crit_message = TRUE)
-					H.emote("embed")
-					affecting.receive_damage(I.embedding.embedded_unsafe_removal_pain_multiplier*I.w_class)//It hurts to rip it out, get surgery you dingus.
-					user.put_in_hands(I)
-					H.emote("pain", TRUE)
-					playsound(H.loc, 'sound/foley/flesh_rem.ogg', 100, TRUE, -2)
+					if(affecting.add_embedded_object(I, silent = FALSE, crit_message = TRUE))
+						user.temporarilyRemoveItemFromInventory(I, force = TRUE)
+						affecting.receive_damage(I.embedding.embedded_unsafe_removal_pain_multiplier*I.w_class)//It hurts to rip it out, get surgery you dingus.
+						H.emote("pain", TRUE)
+						playsound(H.loc, 'sound/foley/flesh_rem.ogg', 100, TRUE, -2)
+						H.grabbedby(user, 1, item_override = I)
 //		if(H.used_intent.blade_class == BCLASS_BLUNT && I.force >= 15 && affecting.body_zone == "chest")
 //			var/turf/target_shove_turf = get_step(H.loc, get_dir(user.loc,H.loc))
 //			H.throw_at(target_shove_turf, 1, 1, H, spin = FALSE)

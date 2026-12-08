@@ -172,8 +172,7 @@
 				var/mob/living/carbon/human/ATK = get_mob_by_ckey(lastattackerckey_g)
 				if(ATK.real_name == lastattacker_g)
 					if(ATK.warfare_faction != warfare_faction)
-						if(istype(SSticker.mode, /datum/game_mode/warmongers))
-							var/datum/game_mode/warmongers/W = SSticker.mode
+						var/datum/game_mode/warmongers/W = SSticker.mode
 						spawn(5)// sometimes it shows up before the injury text
 							to_chat(ATK, "\n<font color='pink'>1 FRAG(s) gained.</font>")
 							W.award_class_points(ATK, 1, "eliminating an enemy")

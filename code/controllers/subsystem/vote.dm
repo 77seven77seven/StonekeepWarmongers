@@ -164,25 +164,30 @@ SUBSYSTEM_DEF(vote)
 				if(. == "NO")
 					to_chat(world, "\n<font color='purple'>More blood shall be spilled, then.</font>")
 				if(. == "YES")
-					to_chat(world, "\n<font color='purple'>I knew you were all cowards. Five minutes remain.</font>")
-					for(var/mob/living/L in GLOB.player_list)
-						var/sound = 'sound/misc/coward.ogg'
-						if(aspect_chosen(/datum/round_aspect/halo))
-							sound = 'sound/vo/halo/stalemate.ogg'
-						L.playsound_local(L, sound, 75, FALSE)
 					var/datum/game_mode/warmongers/W = SSticker.mode
-					if(istype(W))
+					if(istype(W) && SSticker.HasRoundStarted() && SSwarmongers.warfare_ready_to_die && !SSticker.force_ending)
+						to_chat(world, "\n<font color='purple'>I knew you were all cowards. Five minutes remain.</font>")
+						for(var/mob/living/L in GLOB.player_list)
+							var/sound = 'sound/misc/coward.ogg'
+							if(aspect_chosen(/datum/round_aspect/halo))
+								sound = 'sound/vo/halo/stalemate.ogg'
+							L.playsound_local(L, sound, 75, FALSE)
+						var/round_start_time = SSticker.round_start_time
 						spawn(5 MINUTES)
-							if(!SSticker.force_ending)
+							if(SSticker.mode == W && SSticker.round_start_time == round_start_time && SSticker.HasRoundStarted() && !SSticker.force_ending)
 								W.do_war_end()
+					else
+						to_chat(world, "\n<font color='purple'>The battle is no longer active.</font>")
 			if("forcestart")
 				if(. == "NO")
 					to_chat(world, "\n<font color='purple'>The wait shall continue, then.</font>")
 				if(. == "YES")
-					to_chat(world, "\n<font color='purple'>Understood. The wait shall end.</font>")
 					var/datum/game_mode/warmongers/W = SSticker.mode
-					if(istype(W))
+					if(istype(W) && !SSwarmongers.warfare_ready_to_die)
+						to_chat(world, "\n<font color='purple'>Understood. The wait shall end.</font>")
 						SSwarmongers.ReadyToDie()
+					else
+						to_chat(world, "\n<font color='purple'>The battle has already started.</font>")
 	if(restart)
 		var/active_admins = 0
 		for(var/client/C in GLOB.admins)

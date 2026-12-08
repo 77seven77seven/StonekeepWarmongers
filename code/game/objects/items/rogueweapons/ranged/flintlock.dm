@@ -38,6 +38,7 @@
 	var/click_delay = 2
 	var/obj/item/rogue/ramrod/rod
 	var/ramtime = 5.5
+	var/mob/living/carbon/human/bonded_owner
 
 	bigboy = TRUE
 	can_parry = TRUE
@@ -113,6 +114,9 @@
 	. = ..()
 	rod = new /obj/item/rogue/ramrod(src)
 
+/obj/item/gun/ballistic/revolver/grenadelauncher/flintlock/proc/has_infantry_bonus(mob/living/user)
+	return user && user == bonded_owner && HAS_TRAIT(user, TRAIT_REGULAR_INFANTRY)
+
 /obj/item/gun/ballistic/revolver/grenadelauncher/flintlock/equipped(mob/living/user, slot)
 	. = ..()
 	playsound(loc, 'sound/foley/gun_equip.ogg', 100, TRUE)
@@ -186,6 +190,9 @@
 		var/mob/living/carbon/human/U = user
 		if(U.formation_check())
 			tt -= 0.6
+
+	if(has_infantry_bonus(user))
+		tt *= 0.5
 
 	if(tt < 0.1)
 		tt = 0.1
@@ -664,6 +671,9 @@
 		newtime = newtime + 20
 		// Perception aint gonna help you with loading a musket, bud
 		//newtime = newtime - (mastermob.STAPER)
+		var/obj/item/gun/ballistic/revolver/grenadelauncher/flintlock/held_gun = mastermob.get_active_held_item()
+		if(istype(held_gun) && held_gun.has_infantry_bonus(mastermob))
+			newtime *= 0.5
 		if(newtime > 0)
 			return newtime
 		else

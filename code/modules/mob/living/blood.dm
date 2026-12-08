@@ -362,6 +362,18 @@
 		return
 	new /obj/effect/decal/cleanable/blood/splatter(T, get_static_viruses())
 
+/mob/living/proc/add_splatter_spread(turf/T, amount)
+	if(!T)
+		T = get_turf(src)
+	if(!T || !get_blood_id())
+		return
+
+	var/list/spread_turfs = list()
+	for(var/turf/open/nearby in range(1, T))
+		spread_turfs += nearby
+	for(var/i in 1 to min(amount, length(spread_turfs)))
+		add_splatter_floor(pick_n_take(spread_turfs))
+
 /mob/living/proc/add_drip_floor(turf/T, amt)
 	if(!iscarbon(src))
 		if(!HAS_TRAIT(src, TRAIT_SIMPLE_WOUNDS))

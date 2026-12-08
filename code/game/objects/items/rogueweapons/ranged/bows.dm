@@ -57,6 +57,9 @@
 			spread = 0
 		else
 			spread = 150 - (150 * (user.client.chargedprog / 100))
+			spread = max(0, spread - (user.mind.get_skill_level(/datum/skill/combat/bows) * 15))
+			if(user.STAPER > 8)
+				spread = max(0, spread - ((user.STAPER - 8) * 5))
 	else
 		spread = 0
 	for(var/obj/item/ammo_casing/CB in get_ammo_list(FALSE, TRUE))
@@ -98,6 +101,7 @@
 	chargetime = 0.5
 	chargedrain = 1
 	charging_slowdown = 1
+	no_early_release = TRUE
 
 /datum/intent/shoot/bow/can_charge()
 	if(mastermob)
@@ -134,6 +138,7 @@
 	chargetime = 0.5
 	chargedrain = 1
 	charging_slowdown = 1
+	no_early_release = TRUE
 
 /datum/intent/arc/bow/can_charge()
 	if(mastermob)

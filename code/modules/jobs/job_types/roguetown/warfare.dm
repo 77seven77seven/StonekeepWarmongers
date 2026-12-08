@@ -385,6 +385,16 @@
 
 //// MUSKETEER ////
 
+/datum/outfit/job/roguetown/proc/bond_issued_flintlocks(mob/living/carbon/human/H)
+	var/obj/item/issued_item = H.backr
+	if(!issued_item)
+		return
+	if(istype(issued_item, /obj/item/gun/ballistic/revolver/grenadelauncher/flintlock))
+		var/obj/item/gun/ballistic/revolver/grenadelauncher/flintlock/issued_gun = issued_item
+		issued_gun.bonded_owner = H
+	for(var/obj/item/gun/ballistic/revolver/grenadelauncher/flintlock/contained_gun in issued_item.contents)
+		contained_gun.bonded_owner = H
+
 /datum/advclass/red/musketeer
 	name = "Muckraker"
 	tutorial = "Ranged militia pulled from the hundreds of different farmstates in the PPU."
@@ -444,6 +454,7 @@
 /datum/outfit/job/roguetown/redsoldier/pre_equip(mob/living/carbon/human/H, visualsOnly)
 	..()
 	assign_loadout()
+	ADD_TRAIT(H, TRAIT_REGULAR_INFANTRY, JOB_TRAIT)
 	if(H.mind)
 		H.adjust_skillranks(list(
 			/datum/skill/combat/swords = 2,
@@ -463,6 +474,12 @@
 			"endurance" = 1,
 			"constitution" = 1
 		))
+
+/datum/outfit/job/roguetown/redsoldier/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	. = ..()
+	if(visualsOnly)
+		return
+	bond_issued_flintlocks(H)
 
 //// BPLUNDERER - SHOTGUNNER////
 
@@ -901,6 +918,7 @@
 				/datum/skill/craft/masonry = 1,
 				/datum/skill/craft/armorsmithing = 4,
 				/datum/skill/craft/blacksmithing = 4,
+				/datum/skill/craft/weaponsmithing = 4,
 				/datum/skill/combat/axesmaces = 3,
 				/datum/skill/combat/knives = 1
 			))
@@ -1163,6 +1181,7 @@
 /datum/outfit/job/roguetown/blusoldier/pre_equip(mob/living/carbon/human/H, visualsOnly)
 	..()
 	assign_loadout()
+	ADD_TRAIT(H, TRAIT_REGULAR_INFANTRY, JOB_TRAIT)
 	if(H.mind)
 		H.adjust_skillranks(list(
 			/datum/skill/combat/swords = 2,
@@ -1182,6 +1201,12 @@
 			"endurance" = 1,
 			"constitution" = 1
 		))
+
+/datum/outfit/job/roguetown/blusoldier/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	. = ..()
+	if(visualsOnly)
+		return
+	bond_issued_flintlocks(H)
 
 //// GUNNER ////
 
@@ -1608,6 +1633,7 @@
 				/datum/skill/craft/masonry = 1,
 				/datum/skill/craft/armorsmithing = 4,
 				/datum/skill/craft/blacksmithing = 4,
+				/datum/skill/craft/weaponsmithing = 4,
 				/datum/skill/combat/axesmaces = 3,
 				/datum/skill/combat/knives = 1
 			))
