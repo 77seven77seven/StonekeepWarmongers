@@ -129,6 +129,17 @@
 		testing("Reinforcement wave bigger or equal to required ([W.reinforcementwave] >= [reinforcements_wave])")
 		return TRUE
 
+/datum/advclass/proc/get_warfare_class_cost()
+	if(!istype(SSticker.mode, /datum/game_mode/warmongers))
+		return 0
+	if(type in list(/datum/advclass/red/musketeer, /datum/advclass/blu/musketeer))
+		return 0
+	if(reinforcements_wave >= 3)
+		return 8
+	if(reinforcements_wave >= 2)
+		return 5
+	return 2
+
 // Basically the handler has a chance to plus up a class, heres a generic proc you can override to handle behavior related to it.
 // For now you just get an extra stat in everything depending on how many plusses you managed to get.
 /datum/advclass/proc/boost_by_plus_power(plus_factor, mob/living/carbon/human/H)

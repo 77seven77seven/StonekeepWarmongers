@@ -131,6 +131,15 @@ SUBSYSTEM_DEF(role_class_handler)
 			related_handler.rolled_class_is_full(picked_class) //If so we inform the datum in the off-chance some desyncing is occurring so we don't have a deadslot in their options.
 			return FALSE // Along with stop here as they didn't get it.
 
+	if(istype(SSticker.mode, /datum/game_mode/warmongers))
+		var/datum/game_mode/warmongers/W = SSticker.mode
+		var/class_cost = picked_class.get_warfare_class_cost()
+		if(!W.try_spend_class_points(H, class_cost))
+			to_chat(H, "<span class='warning'>I need [class_cost] round class points to play [picked_class.name]. I currently have [W.get_class_points(H)].</span>")
+			related_handler.browser_slop()
+			return FALSE
+		if(class_cost)
+			to_chat(H, "<span class='notice'>Spent [class_cost] round class points on [picked_class.name]. Balance: [W.get_class_points(H)].</span>")
 
 	if(related_handler && related_handler.linked_client)
 		related_handler.linked_client << browse(null, "window=class_handler_main")

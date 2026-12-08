@@ -130,6 +130,7 @@ GLOBAL_LIST_EMPTY(explosions)
 					if(ismob(cause) && cause)
 						M.lastattacker = cause.real_name
 						M.lastattackerckey = cause.ckey
+						M.lastattacker_time = world.time
 					if(baseshakeamount > 0)
 						shake_camera(M, 25, CLAMP(baseshakeamount, 0, 10))
 				// You hear a far explosion if you're outside the blast radius. Small bombs shouldn't be heard all over the station.

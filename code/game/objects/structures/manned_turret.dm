@@ -205,6 +205,7 @@
 /obj/item/gun_control/attack(mob/living/M, mob/living/user)
 	M.lastattacker = user.real_name
 	M.lastattackerckey = user.ckey
+	M.lastattacker_time = world.time
 	M.attacked_by(src, user)
 	add_fingerprint(user)
 

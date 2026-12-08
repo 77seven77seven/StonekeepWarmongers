@@ -3,6 +3,7 @@
 	var/datum/game_mode/warmongers/C = SSticker.mode
 	if(H)
 		var/mob/living/carbon/human/HU = H
+		HU.verbs += /mob/living/carbon/human/proc/check_warfare_class_points
 
 		if(istype(HU.client.equippedPerk))
 			spawn()

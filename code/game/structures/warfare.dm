@@ -65,6 +65,7 @@
 		H.filters = list()
 
 		NR.blu_captures++
+		C.award_class_points(H, 5, "capturing the enemy flag")
 		C.blu_bonus += 2
 		C.red_bonus -= 1
 		if(NR.blu_captures >= NR.captures_required)
@@ -123,6 +124,7 @@
 		H.filters = list()
 
 		NR.red_captures++
+		C.award_class_points(H, 5, "capturing the enemy flag")
 		C.red_bonus += 2
 		C.blu_bonus -= 1
 		if(NR.red_captures >= NR.captures_required)

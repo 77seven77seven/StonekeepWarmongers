@@ -581,6 +581,7 @@ Congratulations! You are now trained for invasive xenobiology research!"}
 
 	L.lastattacker = user.real_name
 	L.lastattackerckey = user.ckey
+	L.lastattacker_time = world.time
 
 	L.Paralyze(140)
 	L.apply_effect(EFFECT_STUTTER, 7)

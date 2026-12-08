@@ -10,6 +10,7 @@
 	var/resize = 1 //Badminnery resize
 	var/lastattacker = null // used for counting FRAGS
 	var/lastattackerckey = null
+	var/lastattacker_time = 0
 
 	//Health and life related vars
 	var/maxHealth = 250 //Maximum health that should be possible.

@@ -24,7 +24,6 @@ SUBSYSTEM_DEF(warmongers)
 	var/time_between_respawns = 1 MINUTES // in seconds
 
 	var/respawning = FALSE
-
 	var/oneteammode = FALSE // players only allowed to choose the regime
 
 	var/landmark_respawn_id_attacker // used for big capture point maps
@@ -33,6 +32,16 @@ SUBSYSTEM_DEF(warmongers)
 	var/red_warteam_cmode_music = 'sound/music/drunkandlovingit.ogg'
 	var/blu_warteam_cmode_music = 'sound/music/prayformoreammo.ogg'
 	// generic footsoldier anthems
+
+/mob/living/carbon/human/proc/check_warfare_class_points()
+	set name = "Check Points"
+	set category = "Control"
+	var/datum/game_mode/warmongers/W = SSticker.mode
+	if(!istype(W, /datum/game_mode/warmongers))
+		return
+
+	var/points = W.get_class_points(src)
+	to_chat(src, "<span class='notice'>I have [points] round class point[points == 1 ? "" : "s"]. Points reset when the round ends.</span>")
 
 /datum/controller/subsystem/warmongers/Initialize(start_timeofday)
 	red_airship = locate(/area/rogue/indoors/airship/red)

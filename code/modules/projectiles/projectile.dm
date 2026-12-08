@@ -202,6 +202,11 @@
 	if(impact_effect_type && !hitscan)
 		new impact_effect_type(target_loca, hitx, hity)
 
+	if(ismob(firer))
+		var/mob/F = firer
+		L.lastattacker = F.real_name
+		L.lastattackerckey = F.ckey
+		L.lastattacker_time = world.time
 	L.on_hit(src)
 
 	var/reagent_note
@@ -212,9 +217,7 @@
 
 	if(ismob(firer))
 		var/mob/F = firer
-		log_combat(firer, L, "shot", src, reagent_note)
-		L.lastattacker = F.real_name
-		L.lastattackerckey = F.ckey
+		log_combat(F, L, "shot", src, reagent_note)
 	else
 		L.log_message("has been shot by [firer] with [src]", LOG_ATTACK, color="orange")
 

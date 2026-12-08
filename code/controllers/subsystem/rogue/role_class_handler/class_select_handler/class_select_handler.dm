@@ -204,6 +204,11 @@
 	var/mob/living/carbon/human/H = linked_client.mob
 	if(!H.job)
 		return
+	var/points_text = ""
+	if(istype(SSticker.mode, /datum/game_mode/warmongers))
+		var/datum/game_mode/warmongers/W = SSticker.mode
+		points_text = "Round class points: [W.get_class_points(H)]"
+		data += "<div class='class_bar_div'>[points_text]</div>"
 	if(H.job == "Drifter" && !showing_combat_classes)
 		for(var/datum/advclass/datums in rolled_classes)
 			if(!(CTAG_ADVENTURER in datums.category_tags))
@@ -214,7 +219,11 @@
 
 				for(var/i in 1 to plus_factor)
 					plus_str += "+" */
-			data += "<div class='class_bar_div'><a class='vagrant' href='?src=\ref[src];class_selected=1;selected_class=\ref[datums];'>[datums.name]<span id='green_plussa'>[plus_str]</span></a></div>"
+			var/cost_text = ""
+			if(istype(SSticker.mode, /datum/game_mode/warmongers))
+				var/class_cost = datums.get_warfare_class_cost()
+				cost_text = class_cost ? " ([class_cost]P)" : " (free)"
+			data += "<div class='class_bar_div'><a class='vagrant' href='?src=\ref[src];class_selected=1;selected_class=\ref[datums];'>[datums.name][cost_text]<span id='green_plussa'>[plus_str]</span></a></div>"
 	else if(!showing_combat_classes)
 		for(var/datum/advclass/datums in rolled_classes)
 			var/plus_str = ""
@@ -223,7 +232,11 @@
 
 				for(var/i in 1 to plus_factor)
 					plus_str += "+" */
-			data += "<div class='class_bar_div'><a class='vagrant' href='?src=\ref[src];class_selected=1;selected_class=\ref[datums];'>[datums.name]<span id='green_plussa'>[plus_str]</span></a></div>"
+			var/cost_text = ""
+			if(istype(SSticker.mode, /datum/game_mode/warmongers))
+				var/class_cost = datums.get_warfare_class_cost()
+				cost_text = class_cost ? " ([class_cost]P)" : " (free)"
+			data += "<div class='class_bar_div'><a class='vagrant' href='?src=\ref[src];class_selected=1;selected_class=\ref[datums];'>[datums.name][cost_text]<span id='green_plussa'>[plus_str]</span></a></div>"
 
 	if(special_session_queue && special_session_queue.len)
 		for(var/datum/advclass/datums in special_session_queue)
@@ -239,7 +252,11 @@
 
 				for(var/i in 1 to plus_factor)
 					plus_str += "+" */
-			data += "<div class='class_bar_div'><a class='vagrant' href='?src=\ref[src];class_selected=1;selected_class=\ref[datums];'>[datums.name]<span id='green_plussa'>[plus_str]</span></a></div>"
+			var/cost_text = ""
+			if(istype(SSticker.mode, /datum/game_mode/warmongers))
+				var/class_cost = datums.get_warfare_class_cost()
+				cost_text = class_cost ? " ([class_cost]P)" : " (free)"
+			data += "<div class='class_bar_div'><a class='vagrant' href='?src=\ref[src];class_selected=1;selected_class=\ref[datums];'>[datums.name][cost_text]<span id='green_plussa'>[plus_str]</span></a></div>"
 	data += "</div>"
 
 	//Buttondiv Segment
@@ -260,6 +277,14 @@
 	linked_client << browse(data, "window=class_handler_main;size=330x430;can_close=0;can_minimize=0;can_maximize=0;can_resize=0;titlebar=0;border=0")
 
 /datum/class_select_handler/proc/class_select_slop()
+	var/mob/living/carbon/human/H = linked_client.mob
+	var/cost_text = ""
+	var/points_text = ""
+	if(istype(SSticker.mode, /datum/game_mode/warmongers))
+		var/class_cost = cur_picked_class.get_warfare_class_cost()
+		cost_text = class_cost ? "This class costs [class_cost] round points." : "This class is free."
+		var/datum/game_mode/warmongers/W = SSticker.mode
+		points_text = "I have [W.get_class_points(H)] round points."
 
 	var/data = {"
 	<html>
@@ -272,6 +297,7 @@
 			<div id="button_div">
 				<span class="title_shit">[cur_picked_class]</span><br>
 				<span class="post_title_shit">[cur_picked_class.tutorial]</span>
+				<br><span class="post_title_shit">[cost_text] [points_text]</span>
 			</div>
 				<div id='button_div'>
 					<a class='class_desc_YES_LINK' href='?src=\ref[src];yes_to_class_select=1;special_class=0;'>This division suits me.</a><br>

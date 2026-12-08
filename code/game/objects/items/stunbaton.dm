@@ -177,6 +177,7 @@
 	if(user)
 		L.lastattacker = user.real_name
 		L.lastattackerckey = user.ckey
+		L.lastattacker_time = world.time
 		L.visible_message("<span class='danger'>[user] has stunned [L] with [src]!</span>", \
 								"<span class='danger'>[user] has stunned you with [src]!</span>")
 		log_combat(user, L, "stunned")
