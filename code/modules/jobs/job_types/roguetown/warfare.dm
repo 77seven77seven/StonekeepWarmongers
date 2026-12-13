@@ -462,6 +462,7 @@
 			/datum/skill/combat/wrestling = 3,
 			/datum/skill/combat/unarmed = 2,
 			/datum/skill/combat/knives = 2,
+			/datum/skill/combat/axesmaces = 2,
 			/datum/skill/misc/swimming = 2,
 			/datum/skill/misc/climbing = 2,
 			/datum/skill/misc/athletics = 2,
@@ -526,6 +527,7 @@
 	if(H.mind)
 		H.adjust_skillranks(list(
 			/datum/skill/combat/flintlocks = 4,
+			/datum/skill/combat/swords = 1,
 			/datum/skill/combat/unarmed = 2,
 			/datum/skill/misc/swimming = 2,
 			/datum/skill/misc/climbing = 2,
@@ -603,6 +605,7 @@
 			/datum/skill/combat/polearms = 3,
 			/datum/skill/misc/riding = 4,
 			/datum/skill/combat/unarmed = 2,
+			/datum/skill/combat/swords = 3,
 			/datum/skill/combat/axesmaces = 3,
 			/datum/skill/misc/swimming = 1,
 			/datum/skill/misc/climbing = 2,
@@ -1189,6 +1192,7 @@
 			/datum/skill/combat/wrestling = 3,
 			/datum/skill/combat/unarmed = 2,
 			/datum/skill/combat/knives = 2,
+			/datum/skill/combat/axesmaces = 2,
 			/datum/skill/misc/swimming = 2,
 			/datum/skill/misc/climbing = 2,
 			/datum/skill/misc/athletics = 2,
@@ -1252,6 +1256,7 @@
 	if(H.mind)
 		H.adjust_skillranks(list(
 			/datum/skill/combat/flintlocks = 4,
+			/datum/skill/combat/swords = 1,
 			/datum/skill/combat/unarmed = 2,
 			/datum/skill/misc/swimming = 2,
 			/datum/skill/misc/climbing = 2,
