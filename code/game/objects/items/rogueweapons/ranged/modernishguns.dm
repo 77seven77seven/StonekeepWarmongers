@@ -151,6 +151,13 @@
 	desc = "A gun designed to be fired rapidly in quick succession using a clicker design to spin a cylinder, automatically cycling a new bullet into the barrel. This one has a longer barrel and a scope."
 	icon = 'icons/roguetown/weapons/64.dmi'
 	icon_state = "repeatersniper"
+	force = 5
+	gripped_intents = list(
+		/datum/intent/shoot/musket/peter,
+		/datum/intent/shoot/musket/arc,
+		/datum/intent/mace/strike/wood,
+		/datum/intent/mace/smash/wood
+	)
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/boltaction
 	name = "boltenbark"
@@ -303,6 +310,13 @@
 	icon = 'icons/roguetown/weapons/64.dmi'
 	load_sound = 'sound/foley/boltactionload.ogg'
 	icon_state = "leveractionsniper"
+	force = 5
+	gripped_intents = list(
+		/datum/intent/shoot/musket/peter,
+		/datum/intent/shoot/musket/arc,
+		/datum/intent/mace/strike/wood,
+		/datum/intent/mace/smash/wood
+	)
 
 /obj/item/ammo_box/magazine/internal/shot/peter // petah.. the saiga is here.
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bullet

@@ -360,10 +360,12 @@
 /obj/item/gun/ballistic/revolver/grenadelauncher/flintlock/sniper
 	desc = "A heavy barker with a magnifying lens, designed to kill at great distances."
 	icon_state = "musketsniper"
+	force = 5
 	gripped_intents = list(
 		/datum/intent/shoot/musket,
 		/datum/intent/shoot/musket/arc,
-		/datum/intent/mace/heavy/strike
+		/datum/intent/mace/strike/wood,
+		/datum/intent/mace/smash/wood
 	)
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/flintlock/sniper/alternate
@@ -372,11 +374,12 @@
 /obj/item/gun/ballistic/revolver/grenadelauncher/flintlock/sniper/scythed
 	desc = "A heavy barker with a magnifying lens, designed to kill at great distances. This one haphazardly has a scythehead attached to the end of the barrel."
 	icon_state = "musketsniperscythe"
+	force = 5
 	gripped_intents = list(
 		/datum/intent/shoot/musket,
 		/datum/intent/shoot/musket/arc,
-		/datum/intent/mace/heavy/strike,
-		/datum/intent/spear/halberd/chop
+		/datum/intent/mace/strike/wood,
+		/datum/intent/mace/smash/wood
 	)
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/flintlock/bayo

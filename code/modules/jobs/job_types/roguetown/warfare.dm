@@ -675,20 +675,16 @@
 		H.adjust_skillranks(list(
 			/datum/skill/combat/swords = 1,
 			/datum/skill/combat/flintlocks = 5,
-			/datum/skill/combat/wrestling = 3,
-			/datum/skill/combat/unarmed = 2,
-			/datum/skill/combat/knives = 1,
 			/datum/skill/misc/swimming = 2,
 			/datum/skill/misc/climbing = 2,
-			/datum/skill/misc/athletics = 2,
 			/datum/skill/craft/crafting = 3,
 			/datum/skill/craft/carpentry = 3
 		))
 		H.change_stats(list(
-			"strength" = 1,
+			"strength" = -2,
 			"perception" = 3,
-			"endurance" = 1,
-			"constitution" = 1
+			"endurance" = -2,
+			"constitution" = -2
 		))
 	ADD_TRAIT(H, TRAIT_SNIPER, TRAIT_GENERIC)
 	ADD_TRAIT(H, TRAIT_OFFICER, TRAIT_GENERIC)
@@ -1396,20 +1392,16 @@
 		H.adjust_skillranks(list(
 			/datum/skill/combat/swords = 1,
 			/datum/skill/combat/flintlocks = 5,
-			/datum/skill/combat/wrestling = 3,
-			/datum/skill/combat/unarmed = 2,
-			/datum/skill/combat/knives = 1,
 			/datum/skill/misc/swimming = 2,
 			/datum/skill/misc/climbing = 2,
-			/datum/skill/misc/athletics = 2,
 			/datum/skill/craft/crafting = 3,
 			/datum/skill/craft/carpentry = 3
 		))
 		H.change_stats(list(
-			"strength" = 1,
+			"strength" = -2,
 			"perception" = 3,
-			"endurance" = 1,
-			"constitution" = 1
+			"endurance" = -2,
+			"constitution" = -2
 		))
 	ADD_TRAIT(H, TRAIT_SNIPER, TRAIT_GENERIC)
 	ADD_TRAIT(H, TRAIT_OFFICER, TRAIT_GENERIC)
