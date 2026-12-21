@@ -102,6 +102,10 @@
 	if(do_after(user, 5 SECONDS, TRUE, src))
 		var/obj/structure/barricade/sandbags/rogue/sb = new(T)
 		sb.dir = user.dir
+		if(ishuman(user))
+			var/mob/living/carbon/human/H = user
+			sb.deployer_ckey = H.ckey
+			sb.deployer_faction = H.warfare_faction
 		qdel(src)
 
 /obj/item/rogue/sandbagkit/MiddleClick(mob/user, params) // for the oldies
@@ -126,6 +130,21 @@
 	attacked_sound = 'sound/foley/cloth_rip.ogg'
 	break_sound = 'sound/foley/cloth_rip.ogg'
 	bar_material = SAND
+	var/deployer_ckey // whoever built it gets class points when it stops enemy fire
+	var/deployer_faction
+	var/next_block_credit = 0 // one credit per second at most, a blunderbuss blast is a handful of pellets
+
+/obj/structure/barricade/sandbags/rogue/bullet_act(obj/projectile/P)
+	var/mob/living/carbon/human/shooter = P.firer
+	. = ..()
+	if(!deployer_ckey || !deployer_faction || !istype(shooter) || !shooter.warfare_faction || shooter.warfare_faction == deployer_faction)
+		return
+	if(world.time < next_block_credit)
+		return
+	next_block_credit = world.time + 1 SECONDS
+	var/datum/game_mode/warmongers/W = SSticker.mode
+	if(istype(W))
+		W.credit_sandbag_block(deployer_ckey)
 
 /obj/structure/barricade/sandbags/rogue/CanPass(atom/movable/mover, turf/target)
 	if(locate(/obj/structure/barricade) in get_turf(mover))

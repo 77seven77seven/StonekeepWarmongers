@@ -66,6 +66,7 @@
 
 		NR.blu_captures++
 		C.award_class_points(H, 5, "capturing the enemy flag")
+		C.grant_team_class_points(RED_WARTEAM, 1, "our flag was taken, make them pay")
 		C.blu_bonus += 2
 		C.red_bonus += 1 // Helps them catch up
 		if(NR.blu_captures >= NR.captures_required)
@@ -126,6 +127,7 @@
 
 		NR.red_captures++
 		C.award_class_points(H, 5, "capturing the enemy flag")
+		C.grant_team_class_points(BLUE_WARTEAM, 1, "our flag was taken, make them pay")
 		C.red_bonus += 2
 		C.blu_bonus += 1 // Helps them catch up
 		if(NR.red_captures >= NR.captures_required)

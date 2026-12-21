@@ -293,7 +293,7 @@
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_MOUTH
 	name = "bayonet"
 	desc = "A triangular blade designed to be fixed to a Barkmusket. Can be used on its own in a pinch for cutting underbrush, cooking meat, and stabbing the foe in the throat."
-	force = 12
+	force = 15
 	icon_state = "bayonet"
 	smeltresult = null
 

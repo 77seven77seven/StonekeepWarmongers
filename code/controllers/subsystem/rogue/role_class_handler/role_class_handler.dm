@@ -133,11 +133,12 @@ SUBSYSTEM_DEF(role_class_handler)
 
 	if(istype(SSticker.mode, /datum/game_mode/warmongers))
 		var/datum/game_mode/warmongers/W = SSticker.mode
-		var/class_cost = picked_class.get_warfare_class_cost()
+		var/class_cost = W.get_class_cost(picked_class, H)
 		if(!W.try_spend_class_points(H, class_cost))
 			to_chat(H, "<span class='warning'>I need [class_cost] round class points to play [picked_class.name]. I currently have [W.get_class_points(H)].</span>")
 			related_handler.browser_slop()
 			return FALSE
+		H.warfare_class_paid = class_cost
 		if(class_cost)
 			to_chat(H, "<span class='notice'>Spent [class_cost] round class points on [picked_class.name]. Balance: [W.get_class_points(H)].</span>")
 

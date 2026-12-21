@@ -70,6 +70,7 @@
 	remove_coldbreath()
 	if(istype(SSticker.mode, /datum/game_mode/warmongers))
 		var/datum/game_mode/warmongers/C = SSticker.mode
+		C.on_soldier_died(src) // before the flag gets dropped below
 		if(istype(C.warmode, /datum/warmode/noreturn))
 			var/datum/warmode/noreturn/NR = C.warmode
 			if(NR.blu_flag == src)
@@ -170,12 +171,13 @@
 
 			if(lastattackerckey_g && G.client)
 				var/mob/living/carbon/human/ATK = get_mob_by_ckey(lastattackerckey_g)
-				if(ATK.real_name == lastattacker_g)
+				if(istype(ATK) && ATK.real_name == lastattacker_g)
 					if(ATK.warfare_faction != warfare_faction)
 						var/datum/game_mode/warmongers/W = SSticker.mode
 						spawn(5)// sometimes it shows up before the injury text
 							to_chat(ATK, "\n<font color='pink'>1 FRAG(s) gained.</font>")
-							W.award_class_points(ATK, 1, "eliminating an enemy")
+							if(istype(W))
+								W.on_enemy_killed(ATK, src)
 						SStriumphs.frag_adjust(1, lastattackerckey_g)
 						SStriumphs.adjust_fragboard(ATK.key)
 					else

@@ -221,7 +221,8 @@
 			C.red_bonus += 3 // They're gonna need it for the final defenses.
 			for(var/mob/living/carbon/human/capturer in src)
 				if(capturer.client && capturer.warfare_faction == BLUE_WARTEAM)
-					C.award_class_points(capturer, 2, "capturing an assault point")
+					C.award_class_points(capturer, 3, "capturing an assault point")
+			C.grant_team_class_points(RED_WARTEAM, 1, "we lost ground, the reserves are being opened")
 
 			ASS.attack_progress = 0
 			ASS.blu_spawns += 10 // To help incentivize unionists to not just sit on their ass doing nothing

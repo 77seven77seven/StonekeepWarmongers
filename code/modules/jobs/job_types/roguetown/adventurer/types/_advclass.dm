@@ -20,6 +20,7 @@
 	var/max_pq = -100
 
 	var/reinforcements_wave = 9 // a way to unlock classes by time, or something. if 0 it means playable at all times
+	var/warfare_class_cost = null // class points a life as this costs in warmongers. null works it out from reinforcements_wave
 
 	var/horse = FALSE
 	var/vampcompat = TRUE
@@ -132,12 +133,13 @@
 /datum/advclass/proc/get_warfare_class_cost()
 	if(!istype(SSticker.mode, /datum/game_mode/warmongers))
 		return 0
-	if(type in list(/datum/advclass/red/musketeer, /datum/advclass/blu/musketeer))
-		return 0
+	if(!isnull(warfare_class_cost))
+		return warfare_class_cost
+	// Fallback for classes nobody priced yet
 	if(reinforcements_wave >= 3)
-		return 8
+		return 6
 	if(reinforcements_wave >= 2)
-		return 5
+		return 4
 	return 2
 
 // Basically the handler has a chance to plus up a class, heres a generic proc you can override to handle behavior related to it.

@@ -31,6 +31,7 @@
 
 	var/bayonetable = FALSE
 	var/has_bayonet = FALSE
+	var/bayonet_force_wielded = 22 // two-handed force with a bayonet fixed
 
 	var/needs_barkenpowder = TRUE
 	var/has_barkenpowder = FALSE
@@ -175,6 +176,9 @@
 		return
 	has_bayonet = FALSE
 	gripped_intents -= /datum/intent/dagger/thrust
+	force_wielded = initial(force_wielded)
+	if(wielded)
+		force = force_wielded ? force_wielded : initial(force)
 	icon_state = initial(icon_state)
 	update_icon()
 	var/obj/item/rogueweapon/huntingknife/bayonet/B = new()
@@ -247,6 +251,9 @@
 			return
 		has_bayonet = TRUE
 		gripped_intents += list(/datum/intent/dagger/thrust)
+		force_wielded = max(initial(force_wielded), bayonet_force_wielded) // a musket with a blade on it is a short spear, not a stick
+		if(wielded)
+			force = force_wielded
 		icon_state = "[initial(icon_state)]_b"
 		update_icon()
 		qdel(A)

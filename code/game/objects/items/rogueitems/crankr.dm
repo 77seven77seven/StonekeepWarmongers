@@ -40,7 +40,8 @@
 
 		var/datum/game_mode/warmongers/W = SSticker.mode
 		if(istype(W, /datum/game_mode/warmongers))
-			W.award_class_points(user, 1, "for SCHLaNKING your shit")
+			if(ishuman(M)) // soldiers' corpses only, not every dead rat on the map
+				W.award_class_points(user, 1, "for SCHLaNKING your shit")
 		else
 			to_chat(user, "<span class='tutorial'>TRI PROGRESS+</span>")
 		M.dust(TRUE, FALSE)
@@ -307,6 +308,8 @@
 	var/obj/item/bodypart/grabbed
 	var/dosage = 10 // in oz, not units. to go back to units, multiply by 3
 					// the formula to get oz from units is round(X / 3)
+	var/list/treated_patients = list() // "\ref[patient]" = world.time they can earn us class points again
+	var/treatment_point_cooldown = 45 SECONDS
 
 /obj/item/rogueweapon/surgery/limbgrabber/on_embed_life(mob/living/user, obj/item/bodypart/bodypart)
 	. = ..()
@@ -370,17 +373,20 @@
 	var/mob/living/carbon/human/H = M
 
 	H.flash_fullscreen("redflash1")
+	var/treatment_points = 0
 	if(grabbed)
-		if(!check_zone(user.zone_selected) == grabbed.body_zone)
+		if(check_zone(user.zone_selected) != grabbed.body_zone)
 			to_chat(user, "<span class='warning'>...Where the fuck am I looking at?</span>")
 			return
 		if(H.get_bodypart(check_zone(user.zone_selected)))
 			to_chat(user, "<span class='warning'>They already have a limb there.</span>")
 			return
-		if(grabbed.attach_limb(H, TRUE) && grabbed.attach_wound)
-			grabbed.add_wound(grabbed.attach_wound)
+		// attach_limb() returns nothing, so the attach_wound that used to hang off its return value never applied. Left as it plays.
+		grabbed.attach_limb(H, TRUE)
+		if(grabbed.owner == H)
+			treatment_points = 2 // putting someone back together is worth more than a jab
 		grabbed = null
-		
+
 		update_icon()
 		playsound(get_turf(user), 'sound/misc/inject.ogg', 100, FALSE, -1)
 		playsound(get_turf(user), 'sound/foley/sewflesh.ogg', 65, TRUE, -1)
@@ -393,14 +399,28 @@
 	else
 		playsound(get_turf(user), 'sound/misc/inject.ogg', 65, FALSE, -1)
 		to_chat(user, "<span class='info'>I disregard the warning label and use the ultra-stitcher to inject medicine.</span>")
-		if(reagents.total_volume)
+		if(reagents.total_volume && dosage > 0)
 			if(H.reagents)
+				var/needed_it = H.getBruteLoss() || H.getFireLoss() || H.blood_volume < BLOOD_VOLUME_NORMAL
 				reagents.reaction(H, INJECT, dosage)
 				reagents.trans_to(H, dosage, transfered_by = user)
-	
+				if(needed_it) // jabbing a healthy man doesn't pay
+					treatment_points = 1
+
+	award_treatment_points(H, user, treatment_points)
+
+// Only real treatment of an ally pays, and each patient only pays out once in a while, so no farming by stabbing your mate repeatedly
+/obj/item/rogueweapon/surgery/limbgrabber/proc/award_treatment_points(mob/living/carbon/human/patient, mob/living/carbon/human/medic, points)
+	if(points <= 0 || patient == medic || !istype(medic) || !medic.warfare_faction || patient.warfare_faction != medic.warfare_faction)
+		return
 	var/datum/game_mode/warmongers/W = SSticker.mode
-	if(istype(W, /datum/game_mode/warmongers))
-		W.award_class_points(user, 1, "treating an ally")
+	if(!istype(W, /datum/game_mode/warmongers))
+		return
+	var/patient_key = "\ref[patient]"
+	if(world.time < treated_patients[patient_key])
+		return
+	treated_patients[patient_key] = world.time + treatment_point_cooldown
+	W.award_class_points(medic, points, "treating an ally")
 
 /obj/item/rogueweapon/surgery/limbgrabber/pre_attack(atom/A, mob/living/user, params)
 	if(!istype(user.a_intent, /datum/intent/use))

@@ -41,7 +41,19 @@ SUBSYSTEM_DEF(warmongers)
 		return
 
 	var/points = W.get_class_points(src)
-	to_chat(src, "<span class='notice'>I have [points] round class point[points == 1 ? "" : "s"]. Points reset when the round ends.</span>")
+	var/earned = W.contribution[ckey] || 0
+	var/list/msg = list()
+	msg += "<span class='notice'>I have [points] round class point[points == 1 ? "" : "s"], and have earned [earned] this round. Points reset when the round ends.</span>"
+	if(warfare_life_kills)
+		msg += "<span class='notice'>Kills this life: [warfare_life_kills].[warfare_life_kills >= W.streak_for_bounty ? " There's a bounty on my head." : ""]</span>"
+	if(W.get_underdog_team() == warfare_faction)
+		msg += "<span class='info'>We're losing: paid classes cost [W.underdog_discount] less and our wages are bigger.</span>"
+	msg += "<span class='info'>Everyone is paid [W.wage_amount] every [DisplayTimeText(W.wage_interval)], the losing side gets [W.underdog_wage] extra. \
+		Kills, wounding the enemy, healing allies, sandbags that catch enemy fire and capturing objectives all pay. \
+		Killing someone on a streak, the flag carrier, or the enemy Lord pays extra. \
+		Kills near the enemy's own spawn pay nothing. I can carry at most [W.max_class_points].</span>"
+	msg += "<span class='info'>If I die within [DisplayTimeText(W.early_death_window)] of landing without a single kill, I get half of my class cost back.</span>"
+	to_chat(src, msg.Join("<br>"))
 
 /datum/controller/subsystem/warmongers/Initialize(start_timeofday)
 	red_airship = locate(/area/rogue/indoors/airship/red)
@@ -86,6 +98,7 @@ SUBSYSTEM_DEF(warmongers)
 			var/turf/starto = get_respawn_point(H)
 
 			H.forceMove(starto)
+			H.warfare_deployed_at = world.time
 			if(H.buckled)
 				H.buckled.forceMove(starto)
 			//H.lay_down()
@@ -141,6 +154,7 @@ SUBSYSTEM_DEF(warmongers)
 		if(!(oneteammode))
 			W.supplies()
 		warfare_ready_to_die = TRUE
+		W.pay_wages()
 
 		// https://imgur.com/a/mzWBurl
 
@@ -153,6 +167,10 @@ SUBSYSTEM_DEF(warmongers)
 
 		for(var/obj/O in warfare_barriers)
 			qdel(O)
+
+		for(var/mob/living/carbon/human/H in GLOB.player_list)
+			if(H.warfare_faction && H.stat != DEAD)
+				H.warfare_deployed_at = world.time
 		
 		W.HandleNoLords()
 		W.warmode.beginround()

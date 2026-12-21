@@ -182,6 +182,24 @@
 	if(linked_client) // So make sure we don't go further than this without one I guess
 		browser_slop()
 
+// " (4P)", " (free)", " (3P, was 4)" or " (4P, need 2 more)" next to a class name in warmongers, nothing otherwise
+/datum/class_select_handler/proc/get_cost_label(datum/advclass/A)
+	if(!istype(SSticker.mode, /datum/game_mode/warmongers))
+		return ""
+	var/datum/game_mode/warmongers/W = SSticker.mode
+	var/mob/living/carbon/human/H = linked_client?.mob
+	var/base_cost = A.get_warfare_class_cost()
+	var/class_cost = W.get_class_cost(A, H)
+	if(!class_cost)
+		return base_cost ? " (free, was [base_cost])" : " (free)"
+	var/list/notes = list()
+	if(class_cost < base_cost)
+		notes += "was [base_cost]"
+	var/missing = class_cost - W.get_class_points(H)
+	if(missing > 0)
+		notes += "need [missing] more"
+	return " ([class_cost]P[length(notes) ? ", [notes.Join(", ")]" : ""])"
+
 /datum/class_select_handler/proc/browser_slop()
 	if(!linked_client)
 		return
@@ -219,10 +237,7 @@
 
 				for(var/i in 1 to plus_factor)
 					plus_str += "+" */
-			var/cost_text = ""
-			if(istype(SSticker.mode, /datum/game_mode/warmongers))
-				var/class_cost = datums.get_warfare_class_cost()
-				cost_text = class_cost ? " ([class_cost]P)" : " (free)"
+			var/cost_text = get_cost_label(datums)
 			data += "<div class='class_bar_div'><a class='vagrant' href='?src=\ref[src];class_selected=1;selected_class=\ref[datums];'>[datums.name][cost_text]<span id='green_plussa'>[plus_str]</span></a></div>"
 	else if(!showing_combat_classes)
 		for(var/datum/advclass/datums in rolled_classes)
@@ -232,10 +247,7 @@
 
 				for(var/i in 1 to plus_factor)
 					plus_str += "+" */
-			var/cost_text = ""
-			if(istype(SSticker.mode, /datum/game_mode/warmongers))
-				var/class_cost = datums.get_warfare_class_cost()
-				cost_text = class_cost ? " ([class_cost]P)" : " (free)"
+			var/cost_text = get_cost_label(datums)
 			data += "<div class='class_bar_div'><a class='vagrant' href='?src=\ref[src];class_selected=1;selected_class=\ref[datums];'>[datums.name][cost_text]<span id='green_plussa'>[plus_str]</span></a></div>"
 
 	if(special_session_queue && special_session_queue.len)
@@ -252,10 +264,7 @@
 
 				for(var/i in 1 to plus_factor)
 					plus_str += "+" */
-			var/cost_text = ""
-			if(istype(SSticker.mode, /datum/game_mode/warmongers))
-				var/class_cost = datums.get_warfare_class_cost()
-				cost_text = class_cost ? " ([class_cost]P)" : " (free)"
+			var/cost_text = get_cost_label(datums)
 			data += "<div class='class_bar_div'><a class='vagrant' href='?src=\ref[src];class_selected=1;selected_class=\ref[datums];'>[datums.name][cost_text]<span id='green_plussa'>[plus_str]</span></a></div>"
 	data += "</div>"
 
@@ -281,10 +290,14 @@
 	var/cost_text = ""
 	var/points_text = ""
 	if(istype(SSticker.mode, /datum/game_mode/warmongers))
-		var/class_cost = cur_picked_class.get_warfare_class_cost()
-		cost_text = class_cost ? "This class costs [class_cost] round points." : "This class is free."
 		var/datum/game_mode/warmongers/W = SSticker.mode
+		var/class_cost = W.get_class_cost(cur_picked_class, H)
+		cost_text = class_cost ? "This class costs [class_cost] round points." : "This class is free."
+		if(class_cost < cur_picked_class.get_warfare_class_cost())
+			cost_text += " We're losing, so command is handing it out cheap."
 		points_text = "I have [W.get_class_points(H)] round points."
+		if(class_cost)
+			points_text += " If I die within [DisplayTimeText(W.early_death_window)] of landing without a kill, I get half back."
 
 	var/data = {"
 	<html>

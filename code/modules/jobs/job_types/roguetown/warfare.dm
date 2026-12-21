@@ -404,6 +404,7 @@
 	category_tags = list(CTAG_REDSOLDIER)
 	maximum_possible_slots = -1
 	reinforcements_wave = 0
+	warfare_class_cost = 0
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Musketman", "Flanker", "Irregular")
 
@@ -461,11 +462,11 @@
 			/datum/skill/combat/flintlocks = 3,
 			/datum/skill/combat/wrestling = 3,
 			/datum/skill/combat/unarmed = 2,
-			/datum/skill/combat/knives = 2,
-			/datum/skill/combat/axesmaces = 2,
+			/datum/skill/combat/knives = 3,
+			/datum/skill/combat/axesmaces = 3,
 			/datum/skill/misc/swimming = 2,
 			/datum/skill/misc/climbing = 2,
-			/datum/skill/misc/athletics = 2,
+			/datum/skill/misc/athletics = 3,
 			/datum/skill/craft/crafting = 4,
 			/datum/skill/craft/carpentry = 3
 		))
@@ -494,6 +495,7 @@
 	category_tags = list(CTAG_REDSOLDIER)
 	maximum_possible_slots = -1
 	reinforcements_wave = 2
+	warfare_class_cost = 4
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Blunderer", "Slinger")
 
@@ -535,11 +537,11 @@
 			/datum/skill/craft/crafting = 3,
 			/datum/skill/craft/carpentry = 3
 		))
-		H.change_stats(list(
-			"strength" = 1,
+		H.change_stats(list( // kept identical to the Militant, they're the same role
+			"strength" = 2,
 			"perception" = -1,
-			"endurance" = 2,
-			"constitution" = -1,
+			"endurance" = 3,
+			"constitution" = 1,
 			"speed" = 1
 		))
 		H.cmode_music = 'sound/music/soberandhatingit.ogg'
@@ -557,6 +559,7 @@
 	horse = /mob/living/simple_animal/hostile/retaliate/rogue/horse/tame/saddled
 	maximum_possible_slots = -1
 	reinforcements_wave = 3
+	warfare_class_cost = 6
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Kossak", "Katafract", "Uhlan")
 
@@ -635,6 +638,7 @@
 	category_tags = list(CTAG_REDSOLDIER)
 	maximum_possible_slots = -1
 	reinforcements_wave = 0
+	warfare_class_cost = 2
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Sniper", "Scout")
 
@@ -701,6 +705,7 @@
 	category_tags = list(CTAG_REDSOLDIER)
 	maximum_possible_slots = -1
 	reinforcements_wave = 0
+	warfare_class_cost = 2
 	min_pq = -5
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Smallholder", "Freeholder")
@@ -764,6 +769,7 @@
 	category_tags = list(CTAG_REDSOLDIER)
 	maximum_possible_slots = 10 // You've ran out of fun points.
 	reinforcements_wave = 2
+	warfare_class_cost = 3
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Chucker", "Arsonist")
 
@@ -830,6 +836,7 @@
 	category_tags = list(CTAG_REDSOLDIER)
 	maximum_possible_slots = -1
 	reinforcements_wave = 0
+	warfare_class_cost = 1
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Medic", "Sapper")
 
@@ -940,6 +947,7 @@
 	category_tags = list(CTAG_REDSOLDIER)
 	maximum_possible_slots = -1
 	reinforcements_wave = 0
+	warfare_class_cost = 3 // best melee in the game with a plate option, from wave 0. Priced above the 2P specialists
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Light Shocktrooper", "Medium Shocktrooper", "Heavy Shocktrooper")
 
@@ -1133,6 +1141,7 @@
 	category_tags = list(CTAG_BLUSOLDIER)
 	maximum_possible_slots = -1
 	reinforcements_wave = 0
+	warfare_class_cost = 0
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Adherent", "Cultist", "Fodder")
 
@@ -1187,11 +1196,11 @@
 			/datum/skill/combat/flintlocks = 3,
 			/datum/skill/combat/wrestling = 3,
 			/datum/skill/combat/unarmed = 2,
-			/datum/skill/combat/knives = 2,
-			/datum/skill/combat/axesmaces = 2,
+			/datum/skill/combat/knives = 3,
+			/datum/skill/combat/axesmaces = 3,
 			/datum/skill/misc/swimming = 2,
 			/datum/skill/misc/climbing = 2,
-			/datum/skill/misc/athletics = 2,
+			/datum/skill/misc/athletics = 3,
 			/datum/skill/craft/crafting = 4,
 			/datum/skill/craft/carpentry = 3
 		))
@@ -1220,6 +1229,7 @@
 	category_tags = list(CTAG_BLUSOLDIER)
 	maximum_possible_slots = -1
 	reinforcements_wave = 2
+	warfare_class_cost = 4
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Zealot", "Judge")
 
@@ -1260,11 +1270,11 @@
 			/datum/skill/craft/crafting = 3,
 			/datum/skill/craft/carpentry = 3
 		))
-		H.change_stats(list(
-			"strength" = 3,
+		H.change_stats(list( // kept identical to the Crimson Vanguard, they're the same role
+			"strength" = 2,
 			"perception" = -1,
-			"endurance" = 4,
-			"constitution" = 4,
+			"endurance" = 3,
+			"constitution" = 1,
 			"speed" = 1
 		))
 		H.cmode_music = 'sound/music/makeamartyrofme.ogg'
@@ -1282,6 +1292,7 @@
 	horse = /mob/living/simple_animal/hostile/retaliate/rogue/horse/tame/saddled
 	maximum_possible_slots = -1
 	reinforcements_wave = 3
+	warfare_class_cost = 6
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Hussar", "Cuirassier", "Lancer")
 
@@ -1354,6 +1365,7 @@
 	category_tags = list(CTAG_BLUSOLDIER)
 	maximum_possible_slots = -1
 	reinforcements_wave = 0
+	warfare_class_cost = 2
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Chosen", "Acolyte")
 
@@ -1418,6 +1430,7 @@
 	category_tags = list(CTAG_BLUSOLDIER)
 	maximum_possible_slots = 10 // You've ran out of fun points.
 	reinforcements_wave = 2
+	warfare_class_cost = 3
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Bombardist", "Lightstarter")
 
@@ -1481,6 +1494,7 @@
 	category_tags = list(CTAG_BLUSOLDIER)
 	maximum_possible_slots = -1
 	reinforcements_wave = 0
+	warfare_class_cost = 2
 	min_pq = -5
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Deacon", "Bishop")
@@ -1543,6 +1557,7 @@
 	category_tags = list(CTAG_BLUSOLDIER)
 	maximum_possible_slots = -1
 	reinforcements_wave = 0
+	warfare_class_cost = 1
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Medic", "Sapper")
 
@@ -1653,6 +1668,7 @@
 	category_tags = list(CTAG_BLUSOLDIER)
 	maximum_possible_slots = -1
 	reinforcements_wave = 0
+	warfare_class_cost = 3 // best melee in the game with a plate option, from wave 0. Priced above the 2P specialists
 	allowed_races = ALL_RACES_LIST_NAMES
 	loadout_options = list("Light Zealot", "Medium Zealot", "Heavy Zealot")
 
