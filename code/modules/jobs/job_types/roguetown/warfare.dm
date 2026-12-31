@@ -519,7 +519,8 @@
 		belt = /obj/item/storage/belt/rogue/leather/rope/war
 		beltr = /obj/item/quiver/bullets
 		neck = /obj/item/rogue/barkenpowderflask
-		beltl = /obj/item/gun/ballistic/revolver/grenadelauncher/flintlock/pistol/sworded
+		backr = GetSidearmForWarfarePPU()
+		backl = GetSidearmForWarfarePPU()
 		mask = /obj/item/clothing/mask/rogue/war/mask/ppu
 		head = /obj/item/clothing/head/roguetown/war/pputricorn
 
@@ -1251,7 +1252,8 @@
 		belt = /obj/item/storage/belt/rogue/leather/rope/war
 		shirt = /obj/item/clothing/suit/roguetown/shirt/war/regime/greatcoat
 		beltr = /obj/item/quiver/bullets/regime
-		beltl = /obj/item/gun/ballistic/revolver/grenadelauncher/flintlock/pistol/sworded/alternate
+		backr = GetSidearmForWarfareRegime()
+		backl = GetSidearmForWarfareRegime()
 		neck = /obj/item/rogue/barkenpowderflask
 		mask = /obj/item/clothing/mask/rogue/war/mask/regime
 		head = /obj/item/clothing/head/roguetown/war/regimepeaked
